@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Sharma — English 110 Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <!-- Add your profile image inside this div later (e.g., <img src="photo.jpg" alt="Aryan Sharma">) -->
+    <div class="profile-circle"></div>
+
+    <div class="site-name">Aryan Sharma</div>
+    <div class="site-subtitle">English 110 Portfolio</div>
+
+    <ul class="nav-menu">
+      <li>
+        <button class="nav-btn active" data-target="welcome" data-title="Welcome / About Me">
+          Welcome / About Me
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="narrative" data-title="Language &amp; Literacy Narrative">
+          Language &amp; Literacy Narrative
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="rhetorical" data-title="Rhetorical Summary">
+          Rhetorical Summary
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="synthesis" data-title="Synthesis Essay">
+          Synthesis Essay
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="self-assessment" data-title="Self-Assessment">
+          Self-Assessment
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content Column -->
+  <div class="main-wrapper">
+    <header class="top-banner">
+      <h1 class="banner-title" id="bannerTitle">Welcome / About Me</h1>
+    </header>
+
+    <main class="content-area">
+      <!-- Welcome / About Me -->
+      <section class="tab-panel active" id="welcome">
+        <div class="writing-box" contenteditable="true" aria-label="Welcome / About Me writing area"></div>
+      </section>
+
+      <!-- Language & Literacy Narrative -->
+      <section class="tab-panel" id="narrative">
+        <div class="writing-box" contenteditable="true" aria-label="Language & Literacy Narrative writing area"></div>
+      </section>
+
+      <!-- Rhetorical Summary -->
+      <section class="tab-panel" id="rhetorical">
+        <div class="writing-box" contenteditable="true" aria-label="Rhetorical Summary writing area"></div>
+      </section>
+
+      <!-- Synthesis Essay -->
+      <section class="tab-panel" id="synthesis">
+        <div class="writing-box" contenteditable="true" aria-label="Synthesis Essay writing area"></div>
+      </section>
+
+      <!-- Self-Assessment -->
+      <section class="tab-panel" id="self-assessment">
+        <div class="writing-box" contenteditable="true" aria-label="Self-Assessment writing area"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
