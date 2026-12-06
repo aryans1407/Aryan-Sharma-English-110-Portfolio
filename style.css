@@ -1,0 +1,554 @@
+:root {
+  --sidebar-width: 274px;
+  --slate-blue-light: #e6eef8;
+  --slate-blue-mid: #c5d7ee;
+  --slate-blue-dark: #143d6b;
+  --royal-blue-accent: #1d4ed8;
+  --orange-light: #fff3e6;
+  --orange-accent: #ea580c;
+  --orange-vibrant: #f97316;
+  --orange-soft: #fed7aa;
+  --page-bg: #f4f7fb;
+  --border-color: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background-color: var(--page-bg);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Fixed Left Sidebar with Slate-Blue + Warm Orange Theme */
+.sidebar {
+  width: var(--sidebar-width);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, var(--slate-blue-light) 0%, #f4f6f9 52%, var(--orange-light) 100%);
+  border-right: 1px solid var(--border-color);
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  z-index: 10;
+}
+
+/* Circular Profile Photo Frame — Centered on Face & Full Head */
+.profile-circle {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background-color: #111827;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(20, 61, 107, 0.16);
+  overflow: hidden;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.profile-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  display: block;
+}
+
+.profile-circle img[src=""] {
+  display: none;
+}
+
+.site-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--slate-blue-dark);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.site-subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--orange-accent);
+  margin-bottom: 28px;
+}
+
+/* Main Menu Items — Single Horizontal Line */
+.nav-menu {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: right;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--slate-blue-dark);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--orange-accent);
+}
+
+.nav-btn.active {
+  background-color: #ffffff;
+  color: var(--orange-accent);
+  font-weight: 700;
+  border-right: 3px solid var(--orange-accent);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.1);
+}
+
+/* Right Content Wrapper */
+.main-wrapper {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top right, #fff8f1 0%, var(--page-bg) 45%, #eef4fc 100%);
+}
+
+/* Top Page Banner */
+.top-banner {
+  height: 195px;
+  background: linear-gradient(125deg, var(--slate-blue-dark) 0%, #2563eb 55%, var(--orange-vibrant) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.banner-title {
+  color: #ffffff;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Editorial Paper Container */
+.content-area {
+  max-width: 860px;
+  width: calc(100% - 48px);
+  margin: -28px auto 72px;
+  padding: 48px 52px 64px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(197, 215, 238, 0.7);
+  box-shadow: 0 12px 36px rgba(20, 61, 107, 0.07),
+              0 2px 8px rgba(20, 61, 107, 0.03);
+  position: relative;
+  z-index: 2;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Welcome Page & Simple Clean Table of Contents */
+.welcome-intro p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-main);
+  margin-bottom: 1.4em;
+  text-wrap: pretty;
+}
+
+.toc-section {
+  margin-top: 8px;
+}
+
+.toc-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--slate-blue-dark);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--orange-soft);
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-list li {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toc-list li:last-child {
+  border-bottom: none;
+}
+
+.toc-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 18px 10px;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.16s ease, padding-left 0.16s ease;
+}
+
+.toc-link:hover {
+  background-color: #f8fbff;
+  padding-left: 16px;
+}
+
+.toc-num {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--orange-accent);
+  min-width: 28px;
+}
+
+.toc-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toc-text strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--slate-blue-dark);
+}
+
+.toc-link:hover .toc-text strong {
+  color: var(--royal-blue-accent);
+}
+
+.toc-text small {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.toc-arrow {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--orange-accent);
+}
+
+/* Clean, Web-Optimized Essay Typography */
+.essay-content {
+  width: 100%;
+  max-width: 68ch;
+  margin: 0 auto;
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: var(--text-main);
+}
+
+.essay-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.article-header {
+  text-align: center;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.essay-title {
+  font-size: 1.78rem;
+  font-weight: 800;
+  color: var(--slate-blue-dark);
+  line-height: 1.3;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.essay-title em {
+  color: var(--royal-blue-accent);
+}
+
+.essay-author {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Read Time & Word Count Pill */
+.read-meta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--slate-blue-light) 0%, var(--orange-light) 100%);
+  border: 1px solid var(--slate-blue-mid);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--slate-blue-dark);
+}
+
+.read-meta .meta-highlight {
+  color: var(--orange-accent);
+  font-weight: 700;
+}
+
+.read-meta .meta-dot {
+  color: var(--text-muted);
+}
+
+/* Web Section Headings */
+.section-heading {
+  clear: both;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--slate-blue-dark);
+  margin: 2.1em 0 0.75em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--slate-blue-light);
+  letter-spacing: 0.01em;
+}
+
+/* Editorial Pull-Quote */
+.pull-quote {
+  clear: both;
+  margin: 26px 0;
+  padding: 16px 22px;
+  border-left: 4px solid var(--orange-accent);
+  background: linear-gradient(90deg, var(--orange-light) 0%, #ffffff 100%);
+  border-radius: 0 10px 10px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--slate-blue-dark);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Song Lyric & Verse Callouts */
+.lyric-quote {
+  clear: both;
+  margin: 22px auto;
+  max-width: 440px;
+  padding: 16px 24px;
+  border-left: 3px solid var(--royal-blue-accent);
+  background-color: #f8fbff;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--slate-blue-dark);
+  line-height: 1.7;
+}
+
+.lyric-credit {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Indents each paragraph & prevents single-word orphan lines */
+.essay-content > p {
+  text-indent: 2em;
+  margin-bottom: 1.35em;
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.essay-content em {
+  color: var(--royal-blue-accent);
+}
+
+/* Keeps in-text parenthetical citations together on a single line */
+.cite {
+  white-space: nowrap;
+}
+
+/* Forces the DUMBO expansion onto its own standalone single line */
+.acronym-line {
+  display: block;
+  margin: 6px 0;
+  text-indent: 0;
+  white-space: nowrap;
+}
+
+/* Appropriately Sized Editorial Images */
+.essay-figure {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 18px rgba(20, 61, 107, 0.08);
+}
+
+.essay-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Side-by-Side Wrapped Figures (Compact & Balanced) */
+.essay-figure.figure-right {
+  float: right;
+  width: 38%;
+  max-width: 240px;
+  margin: 4px 0 18px 26px;
+}
+
+.essay-figure.figure-left {
+  float: left;
+  width: 38%;
+  max-width: 240px;
+  margin: 4px 26px 18px 0;
+}
+
+/* Centered Feature Image (Balanced Proportions) */
+.essay-figure.figure-center {
+  clear: both;
+  width: 100%;
+  max-width: 440px;
+  margin: 28px auto;
+}
+
+.essay-figure.figure-center img {
+  max-height: 300px;
+  object-fit: cover;
+}
+
+/* Works Cited Section */
+.works-cited {
+  clear: both;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 2px solid var(--orange-soft);
+}
+
+.works-cited-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--slate-blue-dark);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.citation-entry {
+  padding-left: 2em;
+  text-indent: -2em;
+  margin-bottom: 1em;
+  color: var(--text-main);
+  text-wrap: pretty;
+}
+
+/* Responsive Layout for Mobile / Narrow Windows */
+@media (max-width: 860px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 24px 16px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-btn {
+    width: auto;
+    text-align: center;
+  }
+
+  .nav-btn.active {
+    border-right: none;
+    border-bottom: 3px solid var(--orange-accent);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .top-banner {
+    height: 160px;
+  }
+
+  .banner-title {
+    font-size: 1.55rem;
+  }
+
+  .content-area {
+    width: calc(100% - 24px);
+    margin: -20px auto 48px;
+    padding: 28px 22px 44px;
+  }
+
+  .essay-figure.figure-right,
+  .essay-figure.figure-left,
+  .essay-figure.figure-center {
+    float: none;
+    width: 100%;
+    max-width: 360px;
+    margin: 22px auto;
+  }
+}
+
+/* Forces the DUMBO expansion onto its own centered single line */
+.acronym-line {
+  display: block;
+  margin: 6px 0;
+  text-align: center;
+  text-indent: 0;
+  white-space: nowrap;
+}
