@@ -183,12 +183,40 @@ body {
   font-size: 1.05rem;
   line-height: 1.85;
   color: var(--text-main);
+  text-indent: 2em;
   margin-bottom: 1.4em;
   text-wrap: pretty;
 }
 
+.welcome-intro::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.welcome-intro a {
+  color: var(--royal-blue-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--slate-blue-mid);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.colorful-closing {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--slate-blue-dark) 0%, var(--royal-blue-accent) 50%, var(--orange-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-intro a:hover {
+  color: var(--orange-accent);
+  border-bottom-color: var(--orange-accent);
+}
+
 .toc-section {
-  margin-top: 8px;
+  margin-top: 28px;
 }
 
 .toc-heading {
@@ -408,10 +436,11 @@ body {
   white-space: nowrap;
 }
 
-/* Forces the DUMBO expansion onto its own standalone single line */
+/* Forces the DUMBO expansion onto its own centered single line */
 .acronym-line {
   display: block;
   margin: 6px 0;
+  text-align: center;
   text-indent: 0;
   white-space: nowrap;
 }
@@ -542,13 +571,4 @@ body {
     max-width: 360px;
     margin: 22px auto;
   }
-}
-
-/* Forces the DUMBO expansion onto its own centered single line */
-.acronym-line {
-  display: block;
-  margin: 6px 0;
-  text-align: center;
-  text-indent: 0;
-  white-space: nowrap;
 }
