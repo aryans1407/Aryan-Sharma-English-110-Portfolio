@@ -179,6 +179,12 @@ body {
 }
 
 /* Welcome Page & Simple Clean Table of Contents */
+.welcome-intro::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
 .welcome-intro p {
   font-size: 1.05rem;
   line-height: 1.85;
@@ -186,12 +192,6 @@ body {
   text-indent: 2em;
   margin-bottom: 1.4em;
   text-wrap: pretty;
-}
-
-.welcome-intro::after {
-  content: "";
-  display: table;
-  clear: both;
 }
 
 .welcome-intro a {
@@ -202,17 +202,22 @@ body {
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 
+.welcome-intro a:hover {
+  color: var(--orange-accent);
+  border-bottom-color: var(--orange-accent);
+}
+
 .colorful-closing {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  text-align: center;
+  text-indent: 0;
   font-weight: 700;
   background: linear-gradient(90deg, var(--slate-blue-dark) 0%, var(--royal-blue-accent) 50%, var(--orange-accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.welcome-intro a:hover {
-  color: var(--orange-accent);
-  border-bottom-color: var(--orange-accent);
 }
 
 .toc-section {
@@ -332,7 +337,7 @@ body {
 }
 
 .essay-title em {
-  color: var(--royal-blue-accent);
+  color: inherit;
 }
 
 .essay-author {
@@ -428,12 +433,13 @@ body {
 }
 
 .essay-content em {
-  color: var(--royal-blue-accent);
+  color: inherit;
 }
 
-/* Keeps in-text parenthetical citations together on a single line */
+/* Keeps in-text parenthetical citations together on a single line and italicizes them */
 .cite {
   white-space: nowrap;
+  font-style: italic;
 }
 
 /* Forces the DUMBO expansion onto its own centered single line */
@@ -443,6 +449,64 @@ body {
   text-align: center;
   text-indent: 0;
   white-space: nowrap;
+}
+
+/* Rough Draft Subsection (Text-Only, No Photos) */
+.rough-draft-section {
+  clear: both;
+  margin-top: 48px;
+  padding: 32px 34px;
+  background-color: #f8fafc;
+  border: 1px solid var(--slate-blue-mid);
+  border-top: 3px solid var(--orange-accent);
+  border-radius: 12px;
+}
+
+.rough-draft-header {
+  text-align: center;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.draft-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background-color: var(--orange-light);
+  border: 1px solid var(--orange-soft);
+  color: var(--orange-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rough-draft-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--slate-blue-dark);
+  margin-bottom: 6px;
+}
+
+.draft-meta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.rough-draft-section > p {
+  text-indent: 2em;
+  margin-bottom: 1.3em;
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  color: var(--text-main);
+}
+
+.rough-draft-section > p:last-child {
+  margin-bottom: 0;
 }
 
 /* Appropriately Sized Editorial Images */
@@ -460,32 +524,36 @@ body {
   display: block;
 }
 
-/* Side-by-Side Wrapped Figures (Compact & Balanced) */
+/* Side-by-Side Wrapped Figures (Balanced for Widescreen TV & Photo Frames) */
 .essay-figure.figure-right {
+  clear: both;
   float: right;
-  width: 38%;
-  max-width: 240px;
-  margin: 4px 0 18px 26px;
+  width: 44%;
+  max-width: 290px;
+  margin: 6px 0 16px 24px;
 }
 
 .essay-figure.figure-left {
+  clear: both;
   float: left;
-  width: 38%;
-  max-width: 240px;
-  margin: 4px 26px 18px 0;
+  width: 44%;
+  max-width: 290px;
+  margin: 6px 24px 16px 0;
 }
 
-/* Centered Feature Image (Balanced Proportions) */
+/* Centered Feature Image (Full Uncropped Frame) */
 .essay-figure.figure-center {
   clear: both;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   margin: 28px auto;
 }
 
 .essay-figure.figure-center img {
-  max-height: 300px;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
 }
 
 /* Works Cited Section */
@@ -510,6 +578,18 @@ body {
   margin-bottom: 1em;
   color: var(--text-main);
   text-wrap: pretty;
+}
+
+.citation-entry a {
+  color: var(--royal-blue-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--slate-blue-mid);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.citation-entry a:hover {
+  color: var(--orange-accent);
+  border-bottom-color: var(--orange-accent);
 }
 
 /* Responsive Layout for Mobile / Narrow Windows */
@@ -561,6 +641,10 @@ body {
     width: calc(100% - 24px);
     margin: -20px auto 48px;
     padding: 28px 22px 44px;
+  }
+
+  .rough-draft-section {
+    padding: 24px 18px;
   }
 
   .essay-figure.figure-right,
